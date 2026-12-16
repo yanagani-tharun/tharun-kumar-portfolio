@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070d18"/>
+      <stop offset="100%" stop-color="#0d1a2c"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" rx="18" fill="url(#bg)"/>
+  <circle cx="170" cy="110" r="140" fill="#22d3ee" opacity="0.06"/>
+
+  <text x="48" y="54" fill="#5eead4" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="2">C • JAVA • PYTHON</text>
+  <text x="48" y="88" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700">Console-Based Applications &amp; Problem Solving</text>
+
+  <!-- Terminal Window -->
+  <rect x="48" y="122" width="864" height="356" rx="12" fill="#09111e" stroke="#1e3a5f" stroke-width="2"/>
+  <rect x="48" y="122" width="864" height="40" rx="12" fill="#132238"/>
+  <circle cx="74" cy="142" r="6" fill="#ef4444"/>
+  <circle cx="94" cy="142" r="6" fill="#f59e0b"/>
+  <circle cx="114" cy="142" r="6" fill="#10b981"/>
+  <text x="142" y="147" fill="#cbd5e1" font-family="Consolas, monospace" font-size="14">tharun@dev:~/console-apps</text>
+
+  <text x="78" y="202" fill="#5eead4" font-family="Consolas, monospace" font-size="16">$ gcc app.c -o app &amp;&amp; ./app</text>
+  <text x="78" y="232" fill="#94a3b8" font-family="Consolas, monospace" font-size="15">[C] Structured algorithms, pointers &amp; memory-efficient CLI utilities</text>
+
+  <text x="78" y="280" fill="#5eead4" font-family="Consolas, monospace" font-size="16">$ javac Main.java &amp;&amp; java Main</text>
+  <text x="78" y="310" fill="#94a3b8" font-family="Consolas, monospace" font-size="15">[Java] Object-oriented design, collections &amp; TCP/IP socket services</text>
+
+  <text x="78" y="358" fill="#5eead4" font-family="Consolas, monospace" font-size="16">$ python main.py</text>
+  <text x="78" y="388" fill="#94a3b8" font-family="Consolas, monospace" font-size="15">[Python] Clean automation scripts, logic &amp; rapid console prototypes</text>
+
+  <rect x="78" y="416" width="804" height="38" rx="6" fill="#0f2936"/>
+  <text x="96" y="440" fill="#22d3ee" font-family="Consolas, monospace" font-size="14">Focus: Efficient, Real-World Software Engineering &amp; Clean Code</text>
+</svg>

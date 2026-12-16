@@ -1,4 +1,4 @@
-import { SplitText } from "gsap-trial/SplitText";
+import { SplitText } from "./customSplitText";
 import gsap from "gsap";
 import { smoother } from "../Navbar";
 
@@ -76,61 +76,121 @@ export function initialFX() {
   var landingText4 = new SplitText(".landing-h2-1", TextProps);
   var landingText5 = new SplitText(".landing-h2-2", TextProps);
 
-  LoopText(landingText2, landingText3);
-  LoopText(landingText4, landingText5);
+  SyncLoopText(
+    landingText4.chars,
+    landingText2.chars,
+    landingText5.chars,
+    landingText3.chars
+  );
 }
 
-function LoopText(Text1: SplitText, Text2: SplitText) {
-  var tl = gsap.timeline({ repeat: -1, repeatDelay: 1 });
-  const delay = 4;
-  const delay2 = delay * 2 + 1;
+function SyncLoopText(
+  pair1Top: HTMLElement[],
+  pair1Bottom: HTMLElement[],
+  pair2Top: HTMLElement[],
+  pair2Bottom: HTMLElement[]
+) {
+  gsap.set([...pair2Top, ...pair2Bottom], { opacity: 0, y: 80 });
 
-  tl.fromTo(
-    Text2.chars,
-    { opacity: 0, y: 80 },
-    {
-      opacity: 1,
-      duration: 1.2,
-      ease: "power3.inOut",
-      y: 0,
-      stagger: 0.1,
-      delay: delay,
-    },
-    0
-  )
-    .fromTo(
-      Text1.chars,
-      { y: 80 },
+  const tl = gsap.timeline({ repeat: -1, delay: 4.5 });
+
+  tl.addLabel("toPair2")
+    .to(
+      pair1Top,
       {
-        duration: 1.2,
-        ease: "power3.inOut",
-        y: 0,
-        stagger: 0.1,
-        delay: delay2,
-      },
-      1
-    )
-    .fromTo(
-      Text1.chars,
-      { y: 0 },
-      {
+        opacity: 0,
         y: -80,
-        duration: 1.2,
+        duration: 0.8,
         ease: "power3.inOut",
-        stagger: 0.1,
-        delay: delay,
+        stagger: { amount: 0.35 },
       },
-      0
+      "toPair2"
     )
     .to(
-      Text2.chars,
+      pair1Bottom,
       {
+        opacity: 0,
         y: -80,
-        duration: 1.2,
+        duration: 0.8,
         ease: "power3.inOut",
-        stagger: 0.1,
-        delay: delay2,
+        stagger: { amount: 0.35 },
       },
-      1
-    );
+      "toPair2"
+    )
+    .fromTo(
+      pair2Top,
+      { opacity: 0, y: 80 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: "power3.inOut",
+        stagger: { amount: 0.35 },
+        immediateRender: false,
+      },
+      "toPair2+=0.15"
+    )
+    .fromTo(
+      pair2Bottom,
+      { opacity: 0, y: 80 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: "power3.inOut",
+        stagger: { amount: 0.35 },
+        immediateRender: false,
+      },
+      "toPair2+=0.15"
+    )
+    .addLabel("toPair1", "+=3.5")
+    .to(
+      pair2Top,
+      {
+        opacity: 0,
+        y: -80,
+        duration: 0.8,
+        ease: "power3.inOut",
+        stagger: { amount: 0.35 },
+      },
+      "toPair1"
+    )
+    .to(
+      pair2Bottom,
+      {
+        opacity: 0,
+        y: -80,
+        duration: 0.8,
+        ease: "power3.inOut",
+        stagger: { amount: 0.35 },
+      },
+      "toPair1"
+    )
+    .fromTo(
+      pair1Top,
+      { opacity: 0, y: 80 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: "power3.inOut",
+        stagger: { amount: 0.35 },
+        immediateRender: false,
+      },
+      "toPair1+=0.15"
+    )
+    .fromTo(
+      pair1Bottom,
+      { opacity: 0, y: 80 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: "power3.inOut",
+        stagger: { amount: 0.35 },
+        immediateRender: false,
+      },
+      "toPair1+=0.15"
+    )
+    .to({}, { duration: 3.5 });
 }

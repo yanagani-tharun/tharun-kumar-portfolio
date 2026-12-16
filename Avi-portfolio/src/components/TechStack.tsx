@@ -11,22 +11,56 @@ import {
   RapierRigidBody,
 } from "@react-three/rapier";
 
-const textureLoader = new THREE.TextureLoader();
-const imageUrls = [
-  "/images/react2.webp",
-  "/images/next2.webp",
-  "/images/node2.webp",
-  "/images/express.webp",
-  "/images/mongo.webp",
-  "/images/mysql.webp",
-  "/images/typescript.webp",
-  "/images/javascript.webp",
+const skillBadges = [
+  { label: "C", sub: "LANGUAGE", color: "#2563eb" },
+  { label: "Python", sub: "SCRIPTING", color: "#0d9488" },
+  { label: "Java", sub: "OOP & CORE", color: "#ea580c" },
+  { label: "Swing", sub: "JAVA GUI", color: "#0284c7" },
+  { label: "TCP/IP", sub: "NETWORKING", color: "#0891b2" },
+  { label: "Sockets", sub: "CLIENT-SERVER", color: "#0f766e" },
+  { label: "Threads", sub: "CONCURRENCY", color: "#4f46e5" },
+  { label: "QA", sub: "HITACHI ATM", color: "#14b8a6" },
 ];
-const textures = imageUrls.map((url) => textureLoader.load(url));
+
+function createSkillTexture(label: string, sub: string, accent: string) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext("2d");
+
+  if (ctx) {
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(0, 0, 512, 512);
+
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 18;
+    ctx.beginPath();
+    ctx.arc(256, 256, 210, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.fillStyle = accent;
+    ctx.font = "bold 92px Segoe UI, Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(label, 256, 240);
+
+    ctx.fillStyle = "#334155";
+    ctx.font = "600 28px Segoe UI, Arial, sans-serif";
+    ctx.fillText(sub, 256, 326);
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.needsUpdate = true;
+  return texture;
+}
+
+const textures = skillBadges.map((item) =>
+  createSkillTexture(item.label, item.sub, item.color)
+);
 
 const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
 
-const spheres = [...Array(30)].map(() => ({
+const spheres = [...Array(20)].map(() => ({
   scale: [0.7, 1, 0.8, 1, 1][Math.floor(Math.random() * 5)],
 }));
 
@@ -126,6 +160,24 @@ function Pointer({ vec = new THREE.Vector3(), isActive }: PointerProps) {
 
 const TechStack = () => {
   const [isActive, setIsActive] = useState(false);
+  const [shouldRenderCanvas, setShouldRenderCanvas] = useState(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setShouldRenderCanvas(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "500px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -167,16 +219,18 @@ const TechStack = () => {
   }, []);
 
   return (
-    <div className="techstack">
+    <div className="techstack" ref={containerRef}>
       <h2> My Techstack</h2>
 
-      <Canvas
-        shadows
-        gl={{ alpha: true, stencil: false, depth: false, antialias: false }}
-        camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}
-        onCreated={(state) => (state.gl.toneMappingExposure = 1.5)}
-        className="tech-canvas"
-      >
+      {shouldRenderCanvas && (
+        <Canvas
+          shadows
+          dpr={[1, 1.5]}
+          gl={{ alpha: true, stencil: false, depth: false, antialias: false }}
+          camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}
+          onCreated={(state) => (state.gl.toneMappingExposure = 1.5)}
+          className="tech-canvas"
+        >
         <ambientLight intensity={1} />
         <spotLight
           position={[20, 20, 25]}
@@ -207,6 +261,7 @@ const TechStack = () => {
           <N8AO color="#0f002c" aoRadius={2} intensity={1.15} />
         </EffectComposer>
       </Canvas>
+      )}
     </div>
   );
 };

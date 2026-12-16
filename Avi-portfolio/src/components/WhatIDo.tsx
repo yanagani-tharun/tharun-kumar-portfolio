@@ -87,20 +87,21 @@ const WhatIDo = () => {
             <div className="what-corner"></div>
 
             <div className="what-content-in">
-              <h3>DATA & AI</h3>
-              <h4>Intelligent Systems & Analysis</h4>
+              <h3>SOFTWARE DEV</h3>
+              <h4>Core Languages & Networking</h4>
               <p>
-                Developing intelligent models and analyzing complex data structures. From chatbots to robust RAG systems, I extract value from data.
+                Strong foundation in C, Java, and Python. Experienced in building console-based applications and real-time multithreaded TCP/IP client-server messaging software.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
+                <div className="what-tags">C</div>
                 <div className="what-tags">Python</div>
-                <div className="what-tags">Machine Learning</div>
-                <div className="what-tags">Artificial Intelligence</div>
-                <div className="what-tags">RAG Models</div>
-                <div className="what-tags">Chatbots</div>
-                <div className="what-tags">Data Analytics</div>
-                <div className="what-tags">Data Structuring</div>
+                <div className="what-tags">Java</div>
+                <div className="what-tags">Java Swing</div>
+                <div className="what-tags">Socket Programming</div>
+                <div className="what-tags">TCP/IP</div>
+                <div className="what-tags">Multithreading</div>
+                <div className="what-tags">Console Applications</div>
               </div>
               <div className="what-arrow"></div>
             </div>
@@ -124,20 +125,22 @@ const WhatIDo = () => {
             </div>
             <div className="what-corner"></div>
             <div className="what-content-in">
-              <h3>CYBERSECURITY & WEB</h3>
-              <h4>Secure Apps & Forensics</h4>
+              <h3>QA & CORE SKILLS</h3>
+              <h4>Hardware QA, Soft Skills & Languages</h4>
               <p>
-                Practicing cybersecurity concepts and building secure web applications. Experienced in cloud platforms and basic web frameworks.
+                Completed a 6-month internship at Hitachi in ATM manufacturing, quality inspection, functional testing, and hardware verification against established standards.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
-                <div className="what-tags">Cloud Computing</div>
-                <div className="what-tags">Node.js</div>
-                <div className="what-tags">Flask</div>
-                <div className="what-tags">Cyber Forensics</div>
-                <div className="what-tags">Browser Monitors</div>
-                <div className="what-tags">Security Practice</div>
-                <div className="what-tags">Python</div>
+                <div className="what-tags">Quality Assurance</div>
+                <div className="what-tags">Functional Testing</div>
+                <div className="what-tags">Hardware Verification</div>
+                <div className="what-tags">Problem Solving</div>
+                <div className="what-tags">Team Collaboration</div>
+                <div className="what-tags">Communication</div>
+                <div className="what-tags">Time Management</div>
+                <div className="what-tags">Adaptability</div>
+                <div className="what-tags">English • Telugu • Hindi</div>
               </div>
               <div className="what-arrow"></div>
             </div>

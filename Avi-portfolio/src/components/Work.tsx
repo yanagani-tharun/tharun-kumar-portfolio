@@ -1,32 +1,40 @@
 import { useState, useCallback } from "react";
 import "./styles/Work.css";
 import WorkImage from "./WorkImage";
-import { MdArrowBack, MdArrowForward } from "react-icons/md";
+import { MdArrowBack, MdArrowForward, MdCode, MdClose, MdOpenInNew } from "react-icons/md";
+import { projectCodeMap } from "../data/projectCode";
+
+const GITHUB_REPO_BASE = "https://github.com/yanagani-tharun/tharun-kumar-portfolio";
 
 const projects = [
   {
-    title: "Watch Dog",
-    category: "Cyber Forensic Tool",
-    tools: "Python, File Tracking, Browser History Monitor",
-    image: "/images/bond.png",
+    title: "Client-Server Messaging App",
+    category: "Java Networking Application",
+    tools: "Java, Java Swing, Socket Programming, TCP/IP, Multithreading",
+    image: "/images/messaging-app.svg",
+    link: `${GITHUB_REPO_BASE}/tree/main/projects/client-server-messaging-app`,
   },
   {
-    title: "Pilgrim App",
-    category: "Web Application",
-    tools: "Node.js, Express, Frontend",
-    image: "/images/Solidx.png",
+    title: "Hitachi ATM QA & Verification",
+    category: "6-Month Industry Internship & Certification",
+    tools: "ATM Manufacturing, Assembly, Quality Inspection, Functional Testing, Hardware Verification",
+    image: "/images/hitachi-atm.svg",
+    link: "/Tharun_Kumar_Resume.html",
   },
   {
-    title: "Intelligent Chatbots",
-    category: "AI & ML",
-    tools: "RAG Models, Python, NLP",
-    image: "/images/sapphire.png",
+    title: "Console-Based Applications",
+    category: "Core Software Development",
+    tools: "C, Java, Python, Problem Solving, Real-World Logic",
+    image: "/images/console-apps.svg",
+    link: `${GITHUB_REPO_BASE}/tree/main/projects/console-apps`,
   },
 ];
 
 const Work = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [activeCodeProject, setActiveCodeProject] = useState<string | null>(null);
+  const [activeFileIndex, setActiveFileIndex] = useState(0);
 
   const goToSlide = useCallback(
     (index: number) => {
@@ -100,10 +108,32 @@ const Work = () => {
                           <span className="tools-label">Tools & Features</span>
                           <p>{project.tools}</p>
                         </div>
+                        <div className="carousel-actions">
+                          <button
+                            type="button"
+                            className="work-action-btn"
+                            onClick={() => {
+                              setActiveCodeProject(project.title);
+                              setActiveFileIndex(0);
+                            }}
+                            data-cursor="disable"
+                          >
+                            <MdCode /> View Code
+                          </button>
+                          <a
+                            href={project.link}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="work-action-link"
+                            data-cursor="disable"
+                          >
+                            <MdOpenInNew /> {project.link.startsWith("http") ? "GitHub" : "Details"}
+                          </a>
+                        </div>
                       </div>
                     </div>
                     <div className="carousel-image-wrapper">
-                      <WorkImage image={project.image} alt={project.title} />
+                      <WorkImage image={project.image} alt={project.title} link={project.link} />
                     </div>
                   </div>
                 </div>
@@ -126,6 +156,51 @@ const Work = () => {
           </div>
         </div>
       </div>
+
+      {activeCodeProject && projectCodeMap[activeCodeProject] && (
+        <div
+          className="code-modal-backdrop"
+          onClick={() => setActiveCodeProject(null)}
+        >
+          <div
+            className="code-modal"
+            onClick={(e) => e.stopPropagation()}
+            data-lenis-prevent
+          >
+            <div className="code-modal-header">
+              <div>
+                <h4>{activeCodeProject}</h4>
+                <span>
+                  {projectCodeMap[activeCodeProject][activeFileIndex]?.language}
+                </span>
+              </div>
+              <button
+                type="button"
+                className="code-modal-close"
+                onClick={() => setActiveCodeProject(null)}
+                aria-label="Close code viewer"
+              >
+                <MdClose />
+              </button>
+            </div>
+            <div className="code-modal-tabs">
+              {projectCodeMap[activeCodeProject].map((file, idx) => (
+                <button
+                  type="button"
+                  key={file.filename}
+                  className={`code-tab ${idx === activeFileIndex ? "code-tab-active" : ""}`}
+                  onClick={() => setActiveFileIndex(idx)}
+                >
+                  {file.filename}
+                </button>
+              ))}
+            </div>
+            <pre className="code-modal-pre" data-lenis-prevent>
+              <code>{projectCodeMap[activeCodeProject][activeFileIndex]?.code}</code>
+            </pre>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -1,9 +1,8 @@
 import {
   FaGithub,
-  FaInstagram,
   FaLinkedinIn,
-  FaXTwitter,
 } from "react-icons/fa6";
+import { MdEmail, MdPhone } from "react-icons/md";
 import "./styles/SocialIcons.css";
 import { TbNotes } from "react-icons/tb";
 import { useEffect } from "react";
@@ -60,27 +59,27 @@ const SocialIcons = () => {
     <div className="icons-section">
       <div className="social-icons" data-cursor="icons" id="social">
         <span>
-          <a href="https://github.com/avi839" target="_blank">
+          <a href="https://github.com/yanaganitharunkumar" target="_blank" rel="noreferrer" aria-label="GitHub">
             <FaGithub />
           </a>
         </span>
         <span>
-          <a href="#" target="_blank">
+          <a href="https://www.linkedin.com/in/yanagani-tharun-kumar-864556325" target="_blank" rel="noreferrer" aria-label="LinkedIn">
             <FaLinkedinIn />
           </a>
         </span>
         <span>
-          <a href="#" target="_blank">
-            <FaXTwitter />
+          <a href="mailto:254g5a0541@srit.ac.in" aria-label="Email">
+            <MdEmail />
           </a>
         </span>
         <span>
-          <a href="https://www.instagram.com/shanmukha.__.5" target="_blank">
-            <FaInstagram />
+          <a href="tel:+916300692587" aria-label="Phone">
+            <MdPhone />
           </a>
         </span>
       </div>
-      <a className="resume-button" href="/Shanmukha_Resume.html" target="_blank">
+      <a className="resume-button" href="/Tharun_Kumar_Resume.html" target="_blank" rel="noreferrer">
         <HoverLinks text="RESUME" />
         <span>
           <TbNotes />
